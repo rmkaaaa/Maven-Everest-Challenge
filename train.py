@@ -19,3 +19,7 @@ def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
 import sqlite3
+
+
+def columns(name, fields):
+    return pd.read_csv(DATA / f"{name}.csv", usecols=fields, low_memory=False)
