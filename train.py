@@ -23,3 +23,9 @@ import sqlite3
 
 def columns(name, fields):
     return pd.read_csv(DATA / f"{name}.csv", usecols=fields, low_memory=False)
+
+
+def peak():
+    peaks = columns("peaks", ["peakid", "pkname"])
+    unique(peaks.peakid)
+    return peaks.loc[peaks.pkname.eq("Everest"), "peakid"].item()
