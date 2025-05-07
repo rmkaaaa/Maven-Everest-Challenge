@@ -29,3 +29,9 @@ def peak():
     peaks = columns("peaks", ["peakid", "pkname"])
     unique(peaks.peakid)
     return peaks.loc[peaks.pkname.eq("Everest"), "peakid"].item()
+
+
+def expeditions():
+    x = columns("exped", ["expid", "peakid", "year", "season", "termreason", "o2used"])
+    unique(x.expid + "-" + x.year.astype(str))
+    return x.loc[x.peakid.eq(peak())].copy()
