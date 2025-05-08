@@ -35,3 +35,8 @@ def expeditions():
     x = columns("exped", ["expid", "peakid", "year", "season", "termreason", "o2used"])
     unique(x.expid + "-" + x.year.astype(str))
     return x.loc[x.peakid.eq(peak())].copy()
+
+
+def members():
+    x = columns("members", ["expid", "membid", "myear", "peakid", "msuccess"])
+    return x.loc[x.peakid.eq(peak())]
