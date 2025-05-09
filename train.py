@@ -40,3 +40,10 @@ def expeditions():
 def members():
     x = columns("members", ["expid", "membid", "myear", "peakid", "msuccess"])
     return x.loc[x.peakid.eq(peak())]
+
+
+def database():
+    db = sqlite3.connect(":memory:")
+    expeditions().to_sql("trips", db, index=False)
+    members().to_sql("roster", db, index=False)
+    return db
