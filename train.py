@@ -47,3 +47,9 @@ def database():
     expeditions().to_sql("trips", db, index=False)
     members().to_sql("roster", db, index=False)
     return db
+
+ROSTER = """
+CREATE VIEW grouped AS
+SELECT expid, myear AS year, COUNT(*) AS people, SUM(msuccess) AS summits
+FROM roster GROUP BY expid, myear
+"""
