@@ -53,3 +53,11 @@ CREATE VIEW grouped AS
 SELECT expid, myear AS year, COUNT(*) AS people, SUM(msuccess) AS summits
 FROM roster GROUP BY expid, myear
 """
+
+PANEL = """
+CREATE VIEW panel AS
+SELECT trips.*, year / 10 * 10 AS decade,
+       CASE WHEN termreason = 'Success (main peak)' THEN 1 ELSE 0 END AS success,
+       grouped.people, grouped.summits
+FROM trips LEFT JOIN grouped USING (expid, year)
+"""
