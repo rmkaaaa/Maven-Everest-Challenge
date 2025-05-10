@@ -61,3 +61,14 @@ SELECT trips.*, year / 10 * 10 AS decade,
        grouped.people, grouped.summits
 FROM trips LEFT JOIN grouped USING (expid, year)
 """
+
+
+def connect():
+    db = database()
+    db.execute(ROSTER)
+    db.execute(PANEL)
+    before, after = [db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                     for t in ("trips", "panel")]
+    if before != after:
+        raise ValueError("Duplicated trips")
+    return db
