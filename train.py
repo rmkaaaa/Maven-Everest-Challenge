@@ -72,3 +72,8 @@ def connect():
     if before != after:
         raise ValueError("Duplicated trips")
     return db
+
+RATES = """
+COUNT(*) AS trips, SUM(success) AS successes, AVG(success) AS rate,
+SUM(people) AS roster_entries, SUM(summits) AS member_summits
+"""
