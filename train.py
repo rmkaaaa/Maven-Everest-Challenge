@@ -77,3 +77,7 @@ RATES = """
 COUNT(*) AS trips, SUM(success) AS successes, AVG(success) AS rate,
 SUM(people) AS roster_entries, SUM(summits) AS member_summits
 """
+
+
+def decades(db):
+    return pd.read_sql(f"SELECT decade, {RATES} FROM panel GROUP BY decade ORDER BY decade", db)
