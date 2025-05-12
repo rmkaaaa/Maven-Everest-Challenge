@@ -81,3 +81,7 @@ SUM(people) AS roster_entries, SUM(summits) AS member_summits
 
 def decades(db):
     return pd.read_sql(f"SELECT decade, {RATES} FROM panel GROUP BY decade ORDER BY decade", db)
+
+
+def seasons(db):
+    return pd.read_sql(f"SELECT season, {RATES} FROM panel GROUP BY season ORDER BY trips DESC", db)
