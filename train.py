@@ -90,3 +90,8 @@ def seasons(db):
 def oxygen(db):
     return pd.read_sql(f"""SELECT decade, o2used, {RATES} FROM panel
                            GROUP BY decade, o2used ORDER BY decade, o2used""", db)
+
+
+def coverage(db):
+    return pd.read_sql("""SELECT decade, COUNT(*) - COUNT(people) AS missing_rosters
+                          FROM panel GROUP BY decade ORDER BY decade""", db)
