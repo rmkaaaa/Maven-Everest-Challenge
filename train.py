@@ -85,3 +85,8 @@ def decades(db):
 
 def seasons(db):
     return pd.read_sql(f"SELECT season, {RATES} FROM panel GROUP BY season ORDER BY trips DESC", db)
+
+
+def oxygen(db):
+    return pd.read_sql(f"""SELECT decade, o2used, {RATES} FROM panel
+                           GROUP BY decade, o2used ORDER BY decade, o2used""", db)
