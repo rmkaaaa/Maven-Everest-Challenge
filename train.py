@@ -95,3 +95,9 @@ def oxygen(db):
 def coverage(db):
     return pd.read_sql("""SELECT decade, COUNT(*) - COUNT(people) AS missing_rosters
                           FROM panel GROUP BY decade ORDER BY decade""", db)
+
+
+def reconcile(a, b):
+    for col in ("trips", "successes", "roster_entries", "member_summits"):
+        if a[col].sum() != b[col].sum():
+            raise ValueError(col)
