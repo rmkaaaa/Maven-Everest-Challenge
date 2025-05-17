@@ -111,3 +111,7 @@ def main():
                         ("coverage", coverage(db))]:
         table.to_csv(name + ".csv", index=False)
     db.close()
+
+
+if __name__ == "__main__":
+    main()
