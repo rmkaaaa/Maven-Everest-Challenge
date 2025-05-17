@@ -101,3 +101,13 @@ def reconcile(a, b):
     for col in ("trips", "successes", "roster_entries", "member_summits"):
         if a[col].sum() != b[col].sum():
             raise ValueError(col)
+
+
+def main():
+    db = connect()
+    a, b = decades(db), seasons(db)
+    reconcile(a, b)
+    for name, table in [("scores", a), ("seasons", b), ("oxygen", oxygen(db)),
+                        ("coverage", coverage(db))]:
+        table.to_csv(name + ".csv", index=False)
+    db.close()
