@@ -9,3 +9,7 @@ s = pd.read_csv("scores.csv", index_col=0)
 class Checks(unittest.TestCase):
     def test_results(self):
         self.assertTrue(s.index.is_unique and not s.empty)
+
+    def test_empty_keys(self):
+        with self.assertRaises(ValueError):
+            t.unique(pd.Series([], dtype=int))
