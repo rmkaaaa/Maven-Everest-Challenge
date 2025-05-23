@@ -28,3 +28,6 @@ class Checks(unittest.TestCase):
 
     def test_coverage_file(self):
         self.assertTrue(not pd.read_csv("coverage.csv").empty)
+
+    def test_valid_rates(self):
+        self.assertTrue(s.iloc[:,-1].dropna().ge(0).all())
