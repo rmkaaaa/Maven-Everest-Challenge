@@ -31,3 +31,6 @@ class Checks(unittest.TestCase):
 
     def test_valid_rates(self):
         self.assertTrue(s.iloc[:,-1].dropna().ge(0).all())
+
+    def test_summit_code(self):
+        self.assertTrue(t.peak()=="EVER")
