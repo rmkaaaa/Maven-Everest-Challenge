@@ -34,3 +34,6 @@ class Checks(unittest.TestCase):
 
     def test_summit_code(self):
         self.assertTrue(t.peak()=="EVER")
+
+    def test_trip_count(self):
+        self.assertTrue(s.trips.sum()==2347)
