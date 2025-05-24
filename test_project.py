@@ -40,3 +40,6 @@ class Checks(unittest.TestCase):
 
     def test_success_count(self):
         self.assertTrue(s.successes.sum()==1490)
+
+    def test_rate_bounds(self):
+        self.assertTrue(s.rate.between(0,1).all())
