@@ -37,3 +37,6 @@ class Checks(unittest.TestCase):
 
     def test_trip_count(self):
         self.assertTrue(s.trips.sum()==2347)
+
+    def test_success_count(self):
+        self.assertTrue(s.successes.sum()==1490)
