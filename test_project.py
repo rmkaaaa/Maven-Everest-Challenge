@@ -43,3 +43,6 @@ class Checks(unittest.TestCase):
 
     def test_rate_bounds(self):
         self.assertTrue(s.rate.between(0,1).all())
+
+    def test_rate_formula(self):
+        self.assertTrue(np.allclose(s.rate,s.successes/s.trips))
