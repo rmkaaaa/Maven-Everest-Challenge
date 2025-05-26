@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
 
     def test_rate_formula(self):
         self.assertTrue(np.allclose(s.rate,s.successes/s.trips))
+
+    def test_season_totals(self):
+        self.assertTrue(pd.read_csv("seasons.csv").trips.sum()==2347)
