@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_season_totals(self):
         self.assertTrue(pd.read_csv("seasons.csv").trips.sum()==2347)
+
+    def test_oxygen_groups(self):
+        self.assertTrue(pd.read_csv("oxygen.csv").trips.sum()==2347)
