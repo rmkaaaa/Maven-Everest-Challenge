@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_oxygen_groups(self):
         self.assertTrue(pd.read_csv("oxygen.csv").trips.sum()==2347)
+
+    def test_distinct_trip_years(self):
+        self.assertTrue(not t.expeditions().duplicated(["expid","year"]).any())
