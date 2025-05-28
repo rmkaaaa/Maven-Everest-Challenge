@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_distinct_trip_years(self):
         self.assertTrue(not t.expeditions().duplicated(["expid","year"]).any())
+
+    def test_missing_rosters(self):
+        self.assertTrue(pd.read_csv("coverage.csv").missing_rosters.sum()>0)
