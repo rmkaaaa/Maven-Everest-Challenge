@@ -58,3 +58,6 @@ class Checks(unittest.TestCase):
 
     def test_missing_rosters(self):
         self.assertTrue(pd.read_csv("coverage.csv").missing_rosters.sum()>0)
+
+    def test_decade_ordering(self):
+        self.assertTrue(s.index.is_monotonic_increasing)
