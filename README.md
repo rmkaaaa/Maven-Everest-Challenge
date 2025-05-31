@@ -12,4 +12,6 @@ Of 2,347 Everest expeditions, 1,490 recorded main summit success. Spring had 1,4
 
 [Results table](scores.csv)
 
+Доли рассчитаны по экспедициям. Списки участников неполны.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
