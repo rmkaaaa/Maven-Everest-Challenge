@@ -14,4 +14,17 @@ Of 2,347 Everest expeditions, 1,490 recorded main summit success. Spring had 1,4
 
 Доли рассчитаны по экспедициям. Списки участников неполны.
 
+## Reproduce
+
+Place the CSV files listed in inputs.sha256 under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+Only aggregate results are tracked.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
